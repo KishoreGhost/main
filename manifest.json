@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "JobFill — Smart Job Autofill",
+  "version": "1.0.0",
+  "description": "Automatically detect and fill job applications on LinkedIn, Greenhouse, Lever, Workday, Google Forms, and more. Privacy-first, fully local.",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "JobFill"
+  },
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "utils/field_heuristics.js",
+        "storage/profile_store.js",
+        "content/detector.js",
+        "content/mapper.js",
+        "content/autofill.js",
+        "content/observer.js",
+        "content/content_script.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["libs/pdf.worker.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

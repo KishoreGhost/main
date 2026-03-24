@@ -1,0 +1,12 @@
+{
+  "name": "job-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension for intelligent job application autofill.",
+  "scripts": {
+    "postinstall": "node scripts/copy-libs.js",
+    "setup": "npm install"
+  },
+  "dependencies": {
+    "pdfjs-dist": "2.16.105"
+  }
+}
